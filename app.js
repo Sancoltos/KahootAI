@@ -134,10 +134,10 @@ captureBtn.addEventListener('click', async () => {
     
     console.log('Extracted text:', extractedText);
     
-    // Send to AI
+    // Send to AI (fromPhoto: so API doesn't require A/B/C/D if OCR only got the question)
     showStatus('Asking AI for the answer...', 'info');
     
-    const answer = await getAIAnswer(extractedText);
+    const answer = await getAIAnswer(extractedText, { fromPhoto: true });
     
     // Display result
     displayResult(extractedText, answer);
@@ -190,7 +190,8 @@ stopBtn.addEventListener('click', () => {
 });
 
 // Get AI answer
-async function getAIAnswer(questionText) {
+async function getAIAnswer(questionText, options = {}) {
+  const { fromPhoto } = options;
   try {
     let prompt = '';
     
@@ -230,7 +231,8 @@ Format: Just the answer choice letter/number and answer text. Example: "B - Pari
       },
       body: JSON.stringify({
         questionText,
-        lectureNotesText: lectureNotesText || null
+        lectureNotesText: lectureNotesText || null,
+        fromPhoto: fromPhoto || false
       })
     });
     

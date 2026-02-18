@@ -4,7 +4,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { questionText, lectureNotesText, isChunked, chunkIndex, totalChunks } = req.body;
+  const { questionText, lectureNotesText, isChunked, chunkIndex, totalChunks, fromPhoto } = req.body;
 
   if (!questionText) {
     return res.status(400).json({ error: 'questionText is required' });
@@ -51,10 +51,23 @@ ${lectureNotesText}
 KAHOOT QUESTION (from screen):
 ${questionText}
 
-Answer in ONE SHORT LINE: Just the letter/number and answer. Example: "B - Paris" or "2 - Photosynthesis"`;
+Rules:
+- If the question includes multiple choice options (A, B, C, D or 1, 2, 3, 4), give your answer as the letter/number and the answer (e.g. "B - Paris" or "2 - Photosynthesis").
+- If only the question is given with no answer options visible, answer the question directly in one short line based on the lecture notes (e.g. "Paris" or "Photosynthesis"). Do NOT say you need answer choices—just answer the question.
+- Keep your response to ONE SHORT LINE. Nothing else.`;
       }
+    } else if (fromPhoto) {
+      // From photo: answer the question even if no A/B/C/D options are present
+      prompt = `The following text was extracted from a photo of a quiz or Kahoot screen. Answer the question.
+
+${questionText}
+
+Rules:
+- If the text includes multiple choice options (A, B, C, D or 1, 2, 3, 4), give your answer as the letter/number and the answer (e.g. "B - Paris" or "2 - Photosynthesis").
+- If only the question is given with no answer options visible, answer the question directly in one short line (e.g. "Paris" or "Photosynthesis"). Do NOT say you need answer choices—just answer the question.
+- Keep your response to ONE SHORT LINE. Nothing else.`;
     } else {
-      // No lecture notes
+      // No lecture notes, not from photo
       prompt = `Read this Kahoot question and answer in ONE SHORT LINE ONLY.
 
 ${questionText}
