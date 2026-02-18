@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kahoot Camera Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📸 Kahoot AI</h1>
+      <div class="subtitle">// Camera → OCR → AI Answer</div>
+    </header>
+    
+    <div class="card">
+      <div class="upload-section" id="uploadSection">
+        <span class="upload-icon">📚</span>
+        <div class="file-input-wrapper">
+          <input type="file" id="pdfInput" accept=".pdf" />
+          <label for="pdfInput" class="file-input-label">
+            📄 Upload Lecture Notes (PDF)
+          </label>
+        </div>
+        <div class="file-info" id="fileInfo">Optional: Upload your notes for better AI answers</div>
+      </div>
+      
+      <div class="instructions">
+        <strong>📱 How to use:</strong>
+        <ol>
+          <li>Point your camera at the Kahoot screen</li>
+          <li>Click "Start Camera" to begin</li>
+          <li>Click "Capture & Analyze" when a question appears</li>
+          <li>AI will read the question and give you the answer!</li>
+        </ol>
+      </div>
+      
+      <div class="video-container">
+        <video id="video" autoplay playsinline></video>
+        <img id="capturedPhoto" alt="Captured photo" />
+        <div class="overlay-text" id="overlay">Camera not started</div>
+      </div>
+      <canvas id="canvas"></canvas>
+      
+      <div class="controls">
+        <button class="btn-primary" id="startBtn">🎥 Start Camera</button>
+        <button class="btn-primary" id="captureBtn" disabled>📸 Capture & Analyze</button>
+        <button class="btn-secondary" id="retakeBtn" disabled>🔄 Retake</button>
+        <button class="btn-danger" id="stopBtn" disabled>⏹️ Stop</button>
+      </div>
+      
+      <div id="status"></div>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
